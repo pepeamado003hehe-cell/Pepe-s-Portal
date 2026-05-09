@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Estudos Web</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background: #1f1f1f;
+            padding: 20px;
+            border-bottom: 2px solid #333;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: #4caf50;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: #1f1f1f;
+            border: 1px solid #333;
+            padding: 20px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .game-card:hover {
+            background: #252525;
+            border-color: #4caf50;
+            transform: translateY(-5px);
+        }
+
+        /* Container do Jogo (Ocupa a tela toda quando aberto) */
+        #game-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 10px;
+            z-index: 10000;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-exit {
+            background: #f44336;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Repositório de Testes de Componentes JS</h1>
+        <p>Apenas para fins de estudo de performance e renderização.</p>
+    </header>
+
+    <div class="grid">
+        <!-- Jogos que funcionam bem em Iframes e estão no GitHub -->
+        <div class="game-card" onclick="openGame('https://github.io')">
+            <h3>Jack Games</h3>
+            <p>Portal Completo</p>
+        </div>
+
+        <div class="game-card" onclick="openGame('https://github.io')">
+            <h3>2048</h3>
+            <p>Lógica e Grid</p>
+        </div>
+
+        <div class="game-card" onclick="openGame('https://github.io')">
+            <h3>Sonic</h3>
+            <p>Engine 16-bit</p>
+        </div>
+
+        <div class="game-card" onclick="openGame('https://github.io')">
+            <h3>Flappy Bird</h3>
+            <p>Física Simples</p>
+        </div>
+
+        <div class="game-card" onclick="openGame('https://github.io')">
+            <h3>Slope 3</h3>
+            <p>Renderização 3D</p>
+        </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="game-container">
+        <div class="controls">
+            <button class="btn btn-exit" onclick="closeGame()">Sair do Teste</button>
+            <button class="btn" onclick="reloadGame()">Recarregar</button>
+        </div>
+        <iframe id="game-frame" src=""></iframe>
+    </div>
+
+    <script>
+        const container = document.getElementById('game-container');
+        const frame = document.getElementById('game-frame');
+
+        function openGame(url) {
+            frame.src = url;
+            container.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Trava o scroll da página de trás
+        }
+
+        function closeGame() {
+            container.style.display = 'none';
+            frame.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        function reloadGame() {
+            const currentSrc = frame.src;
+            frame.src = '';
+            frame.src = currentSrc;
+        }
+    </script>
+</body>
+
+</html>
