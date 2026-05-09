@@ -3,11 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto de Estudos Web</title>
+    <title>Laboratório de Performance Web</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
             background: #121212;
             color: #e0e0e0;
             margin: 0;
@@ -50,7 +49,6 @@
             transform: translateY(-5px);
         }
 
-        /* Container do Jogo (Ocupa a tela toda quando aberto) */
         #game-container {
             display: none;
             position: fixed;
@@ -96,42 +94,41 @@
 <body>
 
     <header>
-        <h1>Repositório de Testes de Componentes JS</h1>
-        <p>Apenas para fins de estudo de performance e renderização.</p>
+        <h1>Repositório de Testes de Componentes</h1>
+        <p>Ambiente de renderização controlada para sistemas Unix-based.</p>
     </header>
 
     <div class="grid">
-        <!-- Jogos que funcionam bem em Iframes e estão no GitHub -->
-        <div class="game-card" onclick="openGame('https://github.io')">
+        <!-- LEMBRE-SE DE APAGAR OS ESPAÇOS NOS LINKS ABAIXO -->
+        <div class="game-card" onclick="openGame('https://michuscrypt.github.io/jack-games/')">
             <h3>Jack Games</h3>
-            <p>Portal Completo</p>
+            <p>Portal Multi-testes</p>
         </div>
 
-        <div class="game-card" onclick="openGame('https://github.io')">
+        <div class="game-card" onclick="openGame('https://gabrielecirulli.github.io/2048/')">
             <h3>2048</h3>
-            <p>Lógica e Grid</p>
+            <p>Algoritmo Grid</p>
         </div>
 
-        <div class="game-card" onclick="openGame('https://github.io')">
-            <h3>Sonic</h3>
-            <p>Engine 16-bit</p>
+        <div class="game-card" onclick="openGame('https://prizm-fcl.github.io/sndas/')">
+            <h3>Sonic Classic</h3>
+            <p>Simulação 16-bit</p>
         </div>
 
-        <div class="game-card" onclick="openGame('https://github.io')">
+        <div class="game-card" onclick="openGame('https://nebez.github.io/FloppyBird/')">
             <h3>Flappy Bird</h3>
-            <p>Física Simples</p>
+            <p>Teste de Física</p>
         </div>
 
-        <div class="game-card" onclick="openGame('https://github.io')">
-            <h3>Slope 3</h3>
-            <p>Renderização 3D</p>
+        <div class="game-card" onclick="openGame('https://glitchy-8b.github.io/Slope/')">
+            <h3>Slope 3D</h3>
+            <p>WebGL Render</p>
         </div>
     </div>
 
-    <!-- Tela do Jogo -->
     <div id="game-container">
         <div class="controls">
-            <button class="btn btn-exit" onclick="closeGame()">Sair do Teste</button>
+            <button class="btn btn-exit" onclick="closeGame()">Fechar</button>
             <button class="btn" onclick="reloadGame()">Recarregar</button>
         </div>
         <iframe id="game-frame" src=""></iframe>
@@ -142,9 +139,11 @@
         const frame = document.getElementById('game-frame');
 
         function openGame(url) {
-            frame.src = url;
+            // Remova os espaços caso esqueça de limpar no HTML
+            const cleanUrl = url.replace(/\s/g, '');
+            frame.src = cleanUrl;
             container.style.display = 'block';
-            document.body.style.overflow = 'hidden'; // Trava o scroll da página de trás
+            document.body.style.overflow = 'hidden';
         }
 
         function closeGame() {
@@ -156,7 +155,7 @@
         function reloadGame() {
             const currentSrc = frame.src;
             frame.src = '';
-            frame.src = currentSrc;
+            setTimeout(() => { frame.src = currentSrc; }, 10);
         }
     </script>
 </body>
